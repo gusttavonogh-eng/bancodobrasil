@@ -3,7 +3,7 @@
 <title>Caderno de Estudos – BB e Caixa</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--g:rgba(255,255,255,.07);--gb:rgba(255,255,255,.14);--mut:rgba(255,255,255,.55);--ink:#fff;--line:rgba(255,255,255,.1)}
+:root{--f:Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--g:rgba(255,255,255,.07);--gb:rgba(255,255,255,.14);--mut:rgba(255,255,255,.55);--ink:#fff;--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{color:var(--ink);font:400 15px/1.5 Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 650px at 12% 8%,#3b3b40,transparent 62%),radial-gradient(800px 600px at 92% 85%,#2c2c31,transparent 58%),radial-gradient(500px 400px at 70% 10%,#202024,transparent 70%),#000}
 .app{display:flex;height:100%}
@@ -12,7 +12,7 @@ aside,.mb{background:rgba(24,24,27,.78);border:1px solid var(--gb);backdrop-filt
 aside{width:280px;flex:none;margin:12px 0 12px 12px;border-radius:24px;padding:22px 12px;overflow:auto;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:20}
 .brand{font-weight:800;font-size:21px;letter-spacing:-.6px;padding:0 10px}.brand+p{margin:0 10px 12px;color:var(--mut);font-size:12.5px}
 .gl{font-size:11.5px;font-weight:600;color:var(--mut);padding:16px 10px 5px;letter-spacing:.2px}
-.it{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:500 14px inherit;font-family:inherit;padding:7px 10px;border-radius:12px;cursor:pointer;text-align:left;transition:background .2s}
+.it{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:500 14px var(--f);padding:7px 10px;border-radius:12px;cursor:pointer;text-align:left;transition:background .2s}
 .it:hover{background:rgba(255,255,255,.09)}.it.on{background:#fff;color:#000}
 .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:11.5px;font-weight:700;letter-spacing:-.2px;background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)}
 .it.on .ic{background:#000!important;color:#fff!important;border-color:#000}
@@ -29,17 +29,21 @@ h1{font-size:34px;font-weight:800;letter-spacing:-1px;margin:0}.sub{color:var(--
 .st b{display:block;font-size:32px;font-weight:800;letter-spacing:-1.2px;line-height:1.1}.st span{font-size:12.5px;color:var(--mut)}
 .bar{height:6px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#fff!important;border-radius:9px;transition:width .5s}
 .seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:14px;padding:4px;margin:18px 0;max-width:100%;overflow:auto;backdrop-filter:blur(20px)}
-.seg button{border:0;background:none;color:var(--mut);font:600 13px inherit;font-family:inherit;padding:8px 18px;border-radius:10px;cursor:pointer;white-space:nowrap}.seg button.on{background:#fff;color:#000}
+.seg button{border:0;background:none;color:var(--mut);font:600 13px var(--f);padding:8px 18px;border-radius:10px;cursor:pointer;white-space:nowrap}.seg button.on{background:#fff;color:#000}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .nb{display:grid;grid-template-columns:180px 1fr;gap:14px}@media(max-width:700px){.nb{grid-template-columns:1fr}}
 .pg{display:flex;flex-direction:column;gap:7px}@media(max-width:700px){.pg{flex-direction:row;overflow:auto}}
-.pg button{border:1px solid var(--gb);background:var(--g);color:var(--ink);border-radius:13px;padding:10px 13px;text-align:left;font:600 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.pg button.on{background:#fff;color:#000}
+.pg button{border:1px solid var(--gb);background:var(--g);color:var(--ink);border-radius:13px;padding:10px 13px;text-align:left;font:600 13px var(--f);cursor:pointer;white-space:nowrap}.pg button.on{background:#fff;color:#000}
 .sheet{background:#fafafa;color:#111;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.55);overflow:hidden}
-.sheet .tt{width:100%;border:0;background:none;color:#111;font:800 24px inherit;font-family:inherit;letter-spacing:-.5px;padding:22px 20px 6px 72px;outline:none}
+.sheet .tt{width:100%;border:0;background:none;color:#111;font:800 24px var(--f);letter-spacing:-.5px;padding:22px 20px 6px 72px;outline:none}
 .sheet .tl{padding:0 20px 10px 72px;color:#777;font-size:12px;display:flex;gap:12px;align-items:center}
-.sheet textarea{display:block;width:100%;min-height:560px;border:0;resize:vertical;outline:none;color:#111;background:linear-gradient(90deg,transparent 56px,#c8c8c8 56px,#c8c8c8 57px,transparent 57px),linear-gradient(transparent 31px,#e2e2e2 31px,#e2e2e2 32px,transparent 32px);background-size:100% 100%,100% 32px;background-attachment:local;font:400 16px/32px inherit;font-family:inherit;padding:0 22px 0 72px}
+.ed{display:block;min-height:640px;outline:none;color:#111;background:linear-gradient(90deg,transparent 56px,#c8c8c8 56px,#c8c8c8 57px,transparent 57px),linear-gradient(transparent 31px,#e2e2e2 31px,#e2e2e2 32px,transparent 32px);background-size:100% 100%,100% 32px;font:400 16px/32px var(--f);padding:0 22px 64px 72px;word-break:break-word}
+.ed:empty:before{content:attr(data-ph);color:#aaa}.ed div{min-height:32px}
+.tb{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:4px 20px 12px 72px;color:#666;font-size:12px}.tb b{font-weight:600;margin-left:6px}.tb b:first-child{margin-left:0}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fafafa;box-shadow:0 0 0 1px #bdbdbd;cursor:pointer;padding:0}.sw:hover{transform:scale(1.12)}
+.tbb{border:1px solid #cfcfcf;background:#fff;color:#111;border-radius:8px;padding:3px 10px;font:600 12px var(--f);cursor:pointer}
 .sheet .x{color:#777}
-.btn{background:#fff;color:#000;border:0;border-radius:11px;padding:10px 16px;font:700 13px inherit;font-family:inherit;cursor:pointer}.btn.s{background:rgba(255,255,255,.12);color:#fff}
+.btn{background:#fff;color:#000;border:0;border-radius:11px;padding:10px 16px;font:700 13px var(--f);cursor:pointer}.btn.s{background:rgba(255,255,255,.12);color:#fff}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>input{flex:1;min-width:80px}
 input[type=text],input[type=number],input[type=date]{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;color-scheme:dark}
 ul{list-style:none;margin:0;padding:0}li.t{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}li.t:last-child{border:0}
@@ -51,7 +55,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 6px;
 .wk{display:flex;gap:8px;align-items:flex-end;height:110px}.wk div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.wk i{display:block;background:#fff;border-radius:7px 7px 2px 2px;min-height:4px;margin-bottom:4px}
 .nx{background:#fff;color:#000;border-radius:22px;padding:20px 22px}.nx b{font-size:18px;letter-spacing:-.3px}.nx p{margin:4px 0 0;opacity:.7}
 .cd{margin-left:auto;text-align:right}.cd b{font-size:32px;font-weight:800;letter-spacing:-1.2px}.cd span{display:block;font-size:12px;color:var(--mut)}
-.gh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:#fff;font:700 12.5px inherit;font-family:inherit;padding:16px 10px 6px;cursor:pointer;text-align:left}.gh span{flex:1}.gh small{color:var(--mut);font-weight:500}.gh i{font-style:normal;transition:transform .2s;color:var(--mut);font-size:18px;line-height:1}.gh i.op{transform:rotate(90deg)}
+.gh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:#fff;font:700 12.5px var(--f);padding:16px 10px 6px;cursor:pointer;text-align:left}.gh span{flex:1}.gh small{color:var(--mut);font-weight:500}.gh i{font-style:normal;transition:transform .2s;color:var(--mut);font-size:18px;line-height:1}.gh i.op{transform:rotate(90deg)}
 .bar i{transition:none}.ch{margin-left:auto;font-style:normal;color:var(--mut);transition:transform .2s;font-size:18px;line-height:1}.ch.op{transform:rotate(90deg)}.kids{margin:2px 0 4px 24px;padding-left:8px;border-left:1px solid var(--line)}.it.sub{font-size:13.5px;padding:6px 8px}.it.sub .ic{width:24px;height:24px;font-size:10px;border-radius:7px}.it.pr{font-weight:600}</style></head><body><div class="app"><aside id="side"></aside><div class="sc" onclick="tg()"></div>
 <main id="mn"><div class="mb"><button class="burger" onclick="tg()" aria-label="Menu"><i></i><i></i><i></i></button><span id="mt">Painel geral</span></div><div class="in" id="in"></div></main></div>
 <script>
@@ -127,13 +131,20 @@ function mat(s){const e=E(s.id),t=tot(s.id),n=nxt(s),c=CL[s.id][0],i=rk().indexO
  <div class="seg">${[["cad","Caderno"],["rev","Revisão"],["peg","Pegadinhas"],["que","Questões"]].map(([k,l])=>`<button class="${e.tab==k?"on":""}" onclick="tab('${s.id}','${k}')">${l}</button>`).join("")}</div>${body}`}
 function cad(s,e){const p=e.pages.find(x=>x.i==e.sel)||e.pages[0];
  return `<div class="nb"><div class="pg">${e.pages.map(x=>`<button class="${x.i==p.i?"on":""}" onclick="sel('${s.id}',${x.i})">${esc(x.t||"Sem título")}</button>`).join("")}<button onclick="newP('${s.id}')" style="color:var(--ac)">+ Nova folha</button></div>
- <div class="sheet"><input class="tt" value="${esc(p.t)}" placeholder="Título da folha" oninput="pg('${s.id}',${p.i},'t',this.value)"><div class="tl"><span>Escreva ideias, resumos, fórmulas e dúvidas. Salva sozinho.</span>${e.pages.length>1?`<button class="x" style="margin-left:auto" onclick="delPg('${s.id}',${p.i})">Excluir folha</button>`:""}</div>
- <textarea placeholder="Comece a escrever aqui…" oninput="pg('${s.id}',${p.i},'b',this.value)">${esc(p.b)}</textarea></div></div>`}
+ <div class="sheet"><input class="tt" value="${esc(p.t)}" placeholder="Título da folha" oninput="pg('${s.id}',${p.i},'t',this.value)"><div class="tl"><span>Selecione um trecho e escolha a cor ou o marca-texto. Salva sozinho.</span>${e.pages.length>1?`<button class="x" style="margin-left:auto" onclick="delPg('${s.id}',${p.i})">Excluir folha</button>`:""}</div>
+ ${tb()}<div class="ed" contenteditable="true" spellcheck="true" data-ph="Comece a escrever aqui…" oninput="edIn('${s.id}',${p.i},this)" onpaste="pst(event)">${p.h!==undefined?p.h:esc(p.b||"").replace(/\n/g,"<br>")}</div></div></div>`}
 function revw(s,e){const tp=tops(s);return `<div class="c"><h3>Checklist de revisão</h3><ul>${tp.map((x,i)=>`<li class="t ${e.done[x]?"d":""}"><input type="checkbox" ${e.done[x]?"checked":""} data-t="${esc(x)}" onchange="E('${s.id}').done[this.dataset.t]=this.checked;sv();side();draw()"><span>${esc(x)}</span>${i>=s.t.length?`<button class="x" onclick="E('${s.id}').cust.splice(${i-s.t.length},1);sv();draw()" aria-label="Remover">✕</button>`:""}</li>`).join("")}</ul><div class="row" style="margin-top:12px"><input type="text" id="nt" placeholder="Adicionar tópico"><button class="btn" onclick="addT('${s.id}')">Adicionar</button></div></div>`}
 function pegw(s,e){const pg=e.pegs||(e.pegs=[...s.p]);return `<div class="c"><h3>Pegadinhas e conceitos que confundem</h3>${pg.map((x,i)=>`<div class="peg"><span>${esc(x)}</span><button class="x" onclick="E('${s.id}').pegs.splice(${i},1);sv();draw()" aria-label="Remover">✕</button></div>`).join("")||'<p class="mut">Nada ainda. Anote o que você errar.</p>'}<div class="row"><input type="text" id="np" placeholder="Nova pegadinha"><button class="btn" onclick="addP('${s.id}')">Adicionar</button></div></div>`}
 function quew(s,e){return `<div class="c"><h3>Registro de questões</h3><div class="row"><input type="date" id="qd" value="${hoje()}"><input type="number" id="qf" min="1" placeholder="Feitas"><input type="number" id="qa" min="0" placeholder="Acertos"><button class="btn" onclick="addQ('${s.id}')">Registrar</button></div>
  <div class="row" style="margin-top:12px"><span class="mut">Meta de questões desta matéria</span><input type="number" min="10" value="${e.meta}" style="max-width:100px;flex:none" onchange="E('${s.id}').meta=+this.value||200;sv();draw()"></div>
  <div id="qm" class="mut" style="color:#ff8a80;margin-top:8px"></div><ul style="margin-top:4px">${[...e.log].reverse().map(x=>`<li class="t"><span>${x.d.split("-").reverse().join("/")} · <b>${x.a}/${x.f}</b> (${Math.round(x.a/x.f*100)}%)</span><button class="x" onclick="delQ('${s.id}',${x.i})" aria-label="Remover">✕</button></li>`).join("")||'<li class="mut">Registre sua primeira lista ou simulado.</li>'}</ul></div>`}
+
+const TXT=["#111111","#d32f2f","#1565c0","#2e7d32","#6a1b9a"],MRC=["#fff176","#a5d6a7","#f48fb1","#90caf9","#ffcc80"];
+const nd='onmousedown="event.preventDefault()"';
+function tb(){return `<div class="tb"><b>Texto</b>${TXT.map(c=>`<button class="sw" ${nd} style="background:${c}" onclick="fmt('foreColor','${c}')" aria-label="Cor do texto ${c}"></button>`).join("")}<b>Marca-texto</b>${MRC.map(c=>`<button class="sw" ${nd} style="background:${c}" onclick="fmt('hiliteColor','${c}')" aria-label="Marca-texto ${c}"></button>`).join("")}<button class="tbb" ${nd} onclick="fmt('hiliteColor','transparent')">Sem marca</button><button class="tbb" ${nd} onclick="fmt('bold')"><b style="margin:0">N</b></button><button class="tbb" ${nd} onclick="fmt('removeFormat');fmt('hiliteColor','transparent')">Limpar</button></div>`}
+function edIn(i,k,el){if(!el.textContent.trim()&&!el.querySelector("img"))el.innerHTML="";pg(i,k,"h",el.innerHTML)}
+function fmt(c,v){const el=document.querySelector(".ed");if(!el)return;try{document.execCommand("styleWithCSS",false,true);document.execCommand(c,false,v||null)}catch(e){}el.dispatchEvent(new Event("input"))}
+function pst(e){e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text/plain");try{document.execCommand("insertText",false,t)}catch(x){}}
 function tab(i,k){E(i).tab=k;sv();draw()}function sel(i,k){E(i).sel=k;sv();draw()}
 function pg(i,k,f,v){const p=E(i).pages.find(x=>x.i==k);p[f]=v;sv();if(f=="t"){const b=document.querySelector(".pg button.on");if(b)b.textContent=v||"Sem título"}}
 function newP(i){const e=E(i),k=Date.now();e.pages.push({i:k,t:"Folha "+(e.pages.length+1),b:""});e.sel=k;sv();draw()}
