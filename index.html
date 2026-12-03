@@ -84,7 +84,7 @@ const CL={};S.forEach(s=>CL[s.id]=["#fff",s.i]);
 const K="caderno-bb-caixa-v1";let D={},cur="painel";
 try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){D={}}
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
-const hoje=()=>new Date().toISOString().slice(0,10);
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const hoje=()=>ymd(new Date());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function E(id){const s=S.find(x=>x.id==id);const e=D[id]||(D[id]={done:{},cust:[],pegs:null,log:[],w:s.w});
  if(!e.pages)e.pages=[{i:1,t:"Folha 1",b:e.notes||""}];if(!e.meta)e.meta=200;if(!e.tab)e.tab="cad";if(!e.sel)e.sel=e.pages[0].i;return e}
@@ -106,7 +106,7 @@ function side(){document.getElementById("side").innerHTML=`<div class="brand">Ca
 function go(i){cur=i;document.body.classList.remove("o");side();draw();document.getElementById("mn").scrollTo(0,0)}
 function draw(){const s=S.find(x=>x.id==cur);document.getElementById("mt").textContent=s?s.n:"Painel geral";document.getElementById("in").innerHTML=s?mat(s):painel()}
 function painel(){let F=0,C=0,R=0,T=0;S.forEach(s=>{const t=tot(s.id);F+=t.f;C+=t.c;const tp=tops(s);T+=tp.length;R+=tp.filter(x=>E(s.id).done[x]).length});
- const dias=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);let n=0;S.forEach(s=>E(s.id).log.forEach(x=>{if(x.d==d)n+=x.f}));return{n,d:d.slice(8)+"/"+d.slice(5,7)}});
+ const dias=[...Array(7)].map((_,i)=>{const d=ymd(new Date(Date.now()-(6-i)*864e5));let n=0;S.forEach(s=>E(s.id).log.forEach(x=>{if(x.d==d)n+=x.f}));return{n,d:d.slice(8)+"/"+d.slice(5,7)}});
  const mx=Math.max(1,...dias.map(x=>x.n)),r=rk(),dd=Math.max(0,Math.ceil((new Date("2027-02-01")-new Date())/864e5));
  return `<div class="hd"><div><h1>Painel geral</h1><p class="sub" style="margin:0">Sua estratégia de estudo em um só lugar</p></div><div class="cd"><b>${dd}</b><span>dias até 01/02/2027 (alvo)</span></div></div>
  <div class="g g4" style="margin:20px 0 14px"><div class="c st"><b>${F}</b><span>questões feitas</span></div><div class="c st"><b>${F?Math.round(C/F*100)+"%":"–"}</b><span>acerto geral</span></div><div class="c st"><b>${T?Math.round(R/T*100):0}%</b><span>conteúdo revisado</span></div><div class="c st"><b>${dias[6].n}</b><span>questões hoje</span></div></div>
@@ -133,14 +133,14 @@ function revw(s,e){const tp=tops(s);return `<div class="c"><h3>Checklist de revi
 function pegw(s,e){const pg=e.pegs||(e.pegs=[...s.p]);return `<div class="c"><h3>Pegadinhas e conceitos que confundem</h3>${pg.map((x,i)=>`<div class="peg"><span>${esc(x)}</span><button class="x" onclick="E('${s.id}').pegs.splice(${i},1);sv();draw()" aria-label="Remover">✕</button></div>`).join("")||'<p class="mut">Nada ainda. Anote o que você errar.</p>'}<div class="row"><input type="text" id="np" placeholder="Nova pegadinha"><button class="btn" onclick="addP('${s.id}')">Adicionar</button></div></div>`}
 function quew(s,e){return `<div class="c"><h3>Registro de questões</h3><div class="row"><input type="date" id="qd" value="${hoje()}"><input type="number" id="qf" min="1" placeholder="Feitas"><input type="number" id="qa" min="0" placeholder="Acertos"><button class="btn" onclick="addQ('${s.id}')">Registrar</button></div>
  <div class="row" style="margin-top:12px"><span class="mut">Meta de questões desta matéria</span><input type="number" min="10" value="${e.meta}" style="max-width:100px;flex:none" onchange="E('${s.id}').meta=+this.value||200;sv();draw()"></div>
- <ul style="margin-top:8px">${[...e.log].reverse().map(x=>`<li class="t"><span>${x.d.split("-").reverse().join("/")} · <b>${x.a}/${x.f}</b> (${Math.round(x.a/x.f*100)}%)</span><button class="x" onclick="delQ('${s.id}',${x.i})" aria-label="Remover">✕</button></li>`).join("")||'<li class="mut">Registre sua primeira lista ou simulado.</li>'}</ul></div>`}
+ <div id="qm" class="mut" style="color:#ff8a80;margin-top:8px"></div><ul style="margin-top:4px">${[...e.log].reverse().map(x=>`<li class="t"><span>${x.d.split("-").reverse().join("/")} · <b>${x.a}/${x.f}</b> (${Math.round(x.a/x.f*100)}%)</span><button class="x" onclick="delQ('${s.id}',${x.i})" aria-label="Remover">✕</button></li>`).join("")||'<li class="mut">Registre sua primeira lista ou simulado.</li>'}</ul></div>`}
 function tab(i,k){E(i).tab=k;sv();draw()}function sel(i,k){E(i).sel=k;sv();draw()}
-function pg(i,k,f,v){const p=E(i).pages.find(x=>x.i==k);p[f]=v;sv()}
+function pg(i,k,f,v){const p=E(i).pages.find(x=>x.i==k);p[f]=v;sv();if(f=="t"){const b=document.querySelector(".pg button.on");if(b)b.textContent=v||"Sem título"}}
 function newP(i){const e=E(i),k=Date.now();e.pages.push({i:k,t:"Folha "+(e.pages.length+1),b:""});e.sel=k;sv();draw()}
 function delPg(i,k){const e=E(i);e.pages=e.pages.filter(x=>x.i!=k);e.sel=e.pages[0].i;sv();draw()}
 function addT(i){const v=document.getElementById("nt").value.trim();if(v){E(i).cust.push(v);sv();draw()}}
 function addP(i){const v=document.getElementById("np").value.trim();if(v){E(i).pegs.push(v);sv();draw()}}
-function addQ(i){const f=+document.getElementById("qf").value,a=+document.getElementById("qa").value;if(!f||a<0||a>f)return;E(i).log.push({d:document.getElementById("qd").value||hoje(),f,a,i:Date.now()});sv();side();draw()}
+function addQ(i){const f=+document.getElementById("qf").value,a=+document.getElementById("qa").value;if(!f||a<0||a>f){document.getElementById("qm").textContent="Informe as feitas (mínimo 1) e acertos entre 0 e o total de feitas.";return}E(i).log.push({d:document.getElementById("qd").value||hoje(),f,a,i:Date.now()});sv();side();draw()}
 function delQ(i,id){const e=E(i);e.log=e.log.filter(x=>x.i!=id);sv();draw()}
 side();draw();
 </script></body></html>
