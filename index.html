@@ -56,7 +56,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 6px;
 .nx{background:#fff;color:#000;border-radius:22px;padding:20px 22px}.nx b{font-size:18px;letter-spacing:-.3px}.nx p{margin:4px 0 0;opacity:.7}
 .cd{margin-left:auto;text-align:right}.cd b{font-size:32px;font-weight:800;letter-spacing:-1.2px}.cd span{display:block;font-size:12px;color:var(--mut)}
 .gh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:#fff;font:700 12.5px var(--f);padding:16px 10px 6px;cursor:pointer;text-align:left}.gh span{flex:1}.gh small{color:var(--mut);font-weight:500}.gh i{font-style:normal;transition:transform .2s;color:var(--mut);font-size:18px;line-height:1}.gh i.op{transform:rotate(90deg)}
-.bar i{transition:none}.ch{margin-left:auto;font-style:normal;color:var(--mut);transition:transform .2s;font-size:18px;line-height:1}.ch.op{transform:rotate(90deg)}.kids{margin:2px 0 4px 24px;padding-left:8px;border-left:1px solid var(--line)}.it.sub{font-size:13.5px;padding:6px 8px}.it.sub .ic{width:24px;height:24px;font-size:10px;border-radius:7px}.it.pr{font-weight:600}</style></head><body><div class="app"><aside id="side"></aside><div class="sc" onclick="tg()"></div>
+.bar i{transition:none}.ch{margin-left:auto;font-style:normal;color:var(--mut);transition:transform .2s;font-size:18px;line-height:1}.ch.op{transform:rotate(90deg)}.kids{margin:2px 0 4px 24px;padding-left:8px;border-left:1px solid var(--line)}.it.sub{font-size:13.5px;padding:6px 8px}.it.sub .ic{width:24px;height:24px;font-size:10px;border-radius:7px}.it.pr{font-weight:600}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:8px}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.4)}aside{scrollbar-gutter:stable;overflow-x:hidden}</style></head><body><div class="app"><aside id="side"></aside><div class="sc" onclick="tg()"></div>
 <main id="mn"><div class="mb"><button class="burger" onclick="tg()" aria-label="Menu"><i></i><i></i><i></i></button><span id="mt">Painel geral</span></div><div class="in" id="in"></div></main></div>
 <script>
 const S=[
@@ -96,7 +96,7 @@ const tot=id=>{const l=E(id).log,f=l.reduce((a,x)=>a+x.f,0),c=l.reduce((a,x)=>a+
 const tops=s=>[...s.t,...E(s.id).cust];
 const rev=s=>{const t=tops(s),d=E(s.id).done;return t.length?t.filter(x=>d[x]).length/t.length:0};
 const prio=s=>{const t=tot(s.id),e=E(s.id);return e.w*(.5*(t.f>=10?1-t.p:.5)+.3*(1-rev(s))+.2*(t.f<30?1:0))};
-const rk=()=>[...S].sort((a,b)=>prio(b)-prio(a));
+const prog=s=>{const t=tot(s.id),e=E(s.id);return(rev(s)+Math.min(1,t.f/e.meta))/2};const rk=()=>[...S].sort((a,b)=>prio(b)-prio(a));
 function tg(){document.body.classList.toggle("o")}
 let OP={b:1,e:1},PO={};
 const PARS=[["Engenharia de Software",["eng","qua","agi","por"],"SW"],["Programação e Linguagens",["jav","pyt","lin","eda","web"],"Pg"],["Banco de Dados",["dad","sql","dw","big"],"BD"],["Arquitetura e Infraestrutura",["inf","sop","arq"],"Ar"],["Gestão e Governança de TI",["ges"]],["Conhecimentos Digitais",["dig"]]];
@@ -104,7 +104,7 @@ const sb=id=>S.find(s=>s.id==id);
 const parOf=s=>{const p=PARS.find(p=>p[1].includes(s.id));return p&&p[1].length>1?p[0]:s.g};
 const isO=n=>PO[n]===undefined?PARS.find(p=>p[0]==n)[1].includes(cur):PO[n];
 function tp(n){PO[n]=!isO(n);side()}
-function item(s,c){return `<button class="it ${c?"sub ":""}${cur==s.id?"on":""}" onclick="go('${s.id}')"><span class="ic">${s.i}</span>${s.n}<small>${Math.round(rev(s)*100)}%</small></button>`}
+function item(s,c){return `<button class="it ${c?"sub ":""}${cur==s.id?"on":""}" onclick="go('${s.id}')"><span class="ic">${s.i}</span>${s.n}<small title="Progresso: metade revisão, metade questões">${Math.round(prog(s)*100)}%</small></button>`}
 function par(p){const ss=p[1].map(sb);if(ss.length==1)return item(ss[0]);const o=isO(p[0]);return `<button class="it pr" data-n="${p[0]}" onclick="tp(this.dataset.n)"><span class="ic">${p[2]}</span>${p[0]}<i class="ch ${o?"op":""}">›</i></button>`+(o?`<div class="kids">${ss.map(s=>item(s,1)).join("")}</div>`:"")}
 function side(){document.getElementById("side").innerHTML=`<div class="brand">Caderno</div><p>Caixa · Técnico Bancário TI</p><button class="it ${cur=="painel"?"on":""}" onclick="go('painel')"><span class="ic">◎</span>Painel geral</button>`+[["b","Conhecimentos Básicos","25 questões"],["e","Conhecimentos Específicos","35 questões"]].map(([k,n,q])=>`<button class="gh" onclick="OP.${k}=!OP.${k};side()"><span>${n}</span><small>${q}</small><i class="${OP[k]?"op":""}">›</i></button>`+(OP[k]?(k=="b"?S.filter(s=>s.g=="Básicos").map(s=>item(s)).join(""):PARS.map(par).join("")):"")).join("")}
 function go(i){cur=i;document.body.classList.remove("o");side();draw();document.getElementById("mn").scrollTo(0,0)}
