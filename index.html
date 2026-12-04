@@ -173,15 +173,15 @@ function rdList(){const D0=rdDia();if(!D0)return `<p class='mut'>Clique em “So
  ${dn==P.length&&!SP?`<p style='margin:12px 0 0;font-weight:700'>🎉 Cronograma do dia concluído!</p>`:''}`}
 function rdChk(i,v){const d=rdDia();if(!d)return;d.picks[i].done=v;sv();el('rdl').innerHTML=rdList()}
 function roleta(){const R=rdS(),M=R.mats,T=M.reduce((a,m)=>a+rdW(m),0),dia=rdDia(),prog=dia&&dia.picks.some(p=>p.done);
- return `<div class='hd'><div><h1>Roleta do dia</h1><p class='sub' style='margin:0'>Sorteio ponderado: difíceis têm ${WH}× mais chance e no máximo 2 fáceis por dia</p></div></div>
+ return `<div class='hd'><div><h1>Roleta do dia</h1><p class='sub' style='margin:0'>Sorteio ponderado: as difíceis saem ${WH}× mais e no máximo 2 fáceis por dia</p></div></div>
 <div class='g g2' style='margin-top:20px'>
 <div class='c' style='text-align:center'>
  <div class='wb'><div class='ptr'></div><canvas id='cv' width='760' height='760'></canvas><div class='hub'>${SP?'…':'RD'}</div></div>
  <div id='rdnow' class='mut' style='min-height:22px;margin-top:12px;font-weight:600'></div>
  <div class='row' style='justify-content:center;margin-top:6px'><button class='btn lg' id='sp' onclick='rdSpin()' ${SP?'disabled':''}>${SP?'Sorteando…':ARM?'Clique de novo para confirmar':'Sortear Cronograma do Dia'}</button></div>
  <div id='rdmsg' style='color:#ff8a80;font-size:13px;margin-top:8px;min-height:18px'>${ARM?'Isso apaga o progresso de hoje.':''}</div>
- <div class='row' style='justify-content:center;gap:14px;margin-top:6px'><span class='dt h'>Difícil · peso ${WH}</span><span class='dt e'>Fácil · peso ${WF}</span></div>
- <p class='mut' style='margin:12px 0 0'>Quanto maior a fatia, maior a chance. Fatias escurecidas já foram sorteadas hoje.</p></div>
+ <div class='row' style='justify-content:center;gap:14px;margin-top:6px'><span class='dt h'>Difícil · sai mais</span><span class='dt e'>Fácil · no máx. 2 por dia</span></div>
+ <p class='mut' style='margin:12px 0 0'>Todas as fatias têm o mesmo tamanho; a prioridade das difíceis é aplicada por trás no sorteio. Fatias escurecidas já foram sorteadas hoje.</p></div>
 <div class='c'><h3>Lista de Estudos de Hoje</h3><div id='rdl'>${rdList()}</div></div></div>
 <div class='c' style='margin-top:14px'><h3>Matérias do edital <span class='mut' style='font-weight:500'>· ${M.length} cadastradas</span></h3>
  <div class='row' style='margin-bottom:10px'><input type='text' id='rdn' placeholder='Nova matéria…' maxlength='60' onkeydown="if(event.key=='Enter')rdAdd()"><select id='rdd'><option value='d'>Difícil</option><option value='f'>Fácil</option></select><button class='btn' onclick='rdAdd()'>Adicionar</button></div>
@@ -191,10 +191,10 @@ function rdAdd(){if(SP)return;const i=el('rdn'),n=i.value.trim();if(!n){i.focus(
 function rdRen(id,v){if(SP)return;const m=rdS().mats.find(x=>x.id==id);v=v.trim();if(m&&v){m.n=v;sv()}draw()}
 function rdTog(id){if(SP)return;const m=rdS().mats.find(x=>x.id==id);if(m){m.d=m.d=='d'?'f':'d';sv();draw()}}
 function rdRem(id){if(SP)return;const R=rdS();R.mats=R.mats.filter(x=>x.id!=id);sv();draw()}
-function rlDraw(){const c=el('cv');if(!c)return;const R=rdS(),M=R.mats,x=c.getContext('2d'),W=c.width,Rd=W/2-8,T=M.reduce((a,m)=>a+rdW(m),0),dia=rdDia();
+function rlDraw(){const c=el('cv');if(!c)return;const R=rdS(),M=R.mats,x=c.getContext('2d'),W=c.width,Rd=W/2-8,T=M.length||1,dia=rdDia();
  const gone=new Set(dia?dia.picks.slice(0,SP?REV:5).map(p=>p.id):[]);let hc=0,fc=0,cum=0;x.clearRect(0,0,W,W);x.save();x.translate(W/2,W/2);
  if(!M.length){x.beginPath();x.arc(0,0,Rd,0,7);x.fillStyle='#2a2a2e';x.fill();x.fillStyle='#aaa';x.font='600 26px Inter,sans-serif';x.textAlign='center';x.fillText('Cadastre matérias',0,0)}
- M.forEach(m=>{const a=2*Math.PI*rdW(m)/T,a0=-Math.PI/2+2*Math.PI*cum/T;cum+=rdW(m);const col=m.d=='d'?HC[hc++%HC.length]:FC[fc++%FC.length];
+ M.forEach(m=>{const a=2*Math.PI/T,a0=-Math.PI/2+2*Math.PI*cum/T;cum++;const col=m.d=='d'?HC[hc++%HC.length]:FC[fc++%FC.length];
   x.beginPath();x.moveTo(0,0);x.arc(0,0,Rd,a0,a0+a);x.closePath();x.fillStyle=col;x.fill();
   if(gone.has(m.id)){x.fillStyle='rgba(10,10,12,.62)';x.fill()}
   x.strokeStyle='#0b0b0d';x.lineWidth=3;x.stroke();
@@ -204,9 +204,9 @@ function rlDraw(){const c=el('cv');if(!c)return;const R=rdS(),M=R.mats,x=c.getCo
   ls=ls.map(l=>{if(x.measureText(l).width>mw){let c=l;while(c.length>3&&x.measureText(c+'…').width>mw)c=c.slice(0,-1);l=c.trim()+'…'}return l});
   ls.forEach((l,i)=>x.fillText(l,Rd-46,(i-(ls.length-1)/2)*fs*1.15));x.font='800 '+Math.max(13,fs*.75)+'px Inter,sans-serif';x.textAlign='center';x.fillStyle=gone.has(m.id)?'rgba(255,255,255,.5)':'rgba(0,0,0,.55)';x.fillText(m.d=='d'?'D':'F',Rd-20,0);x.restore()});
  x.restore();c.style.transition='none';c.style.transform='rotate('+RT+'deg)'}
-function rdSpinTo(m){return new Promise(res=>{const c=el('cv');if(!c)return res();const M=rdS().mats,T=M.reduce((a,z)=>a+rdW(z),0);let cum=0;
- for(const z of M){if(z===m||z.id==m.id)break;cum+=rdW(z)}
- const w=rdW(m)/T*360,ctr=(cum/T)*360+w/2+(Math.random()-.5)*w*.6,delta=((((-ctr-RT)%360)+360)%360)+360*(4+Math.floor(Math.random()*2)),dur=2800;
+function rdSpinTo(m){return new Promise(res=>{const c=el('cv');if(!c)return res();const M=rdS().mats,T=M.length;let cum=0;
+ for(const z of M){if(z===m||z.id==m.id)break;cum++}
+ const w=360/T,ctr=(cum/T)*360+w/2+(Math.random()-.5)*w*.6,delta=((((-ctr-RT)%360)+360)%360)+360*(4+Math.floor(Math.random()*2)),dur=2800;
  RT+=delta;void c.offsetWidth;c.style.transition='transform '+dur+'ms cubic-bezier(.14,.72,.12,1)';c.style.transform='rotate('+RT+'deg)';setTimeout(res,dur+80)})}
 async function rdSpin(){if(SP)return;const R=rdS(),err=rdCheck(R.mats);if(err){const m=el('rdmsg');if(m)m.textContent=err;return}
  const dia=rdDia();if(dia&&dia.picks.some(p=>p.done)&&!ARM){ARM=1;draw();setTimeout(()=>{if(ARM){ARM=0;if(!SP&&cur=='roleta')draw()}},4000);return}
