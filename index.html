@@ -56,7 +56,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 6px;
 .nx{background:#fff;color:#000;border-radius:22px;padding:20px 22px}.nx b{font-size:18px;letter-spacing:-.3px}.nx p{margin:4px 0 0;opacity:.7}
 .cd{margin-left:auto;text-align:right}.cd b{font-size:32px;font-weight:800;letter-spacing:-1.2px}.cd span{display:block;font-size:12px;color:var(--mut)}
 .gh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:#fff;font:700 12.5px var(--f);padding:16px 10px 6px;cursor:pointer;text-align:left}.gh span{flex:1}.gh small{color:var(--mut);font-weight:500}.gh i{font-style:normal;transition:transform .2s;color:var(--mut);font-size:18px;line-height:1}.gh i.op{transform:rotate(90deg)}
-.bar i{transition:none}.ch{margin-left:auto;font-style:normal;color:var(--mut);transition:transform .2s;font-size:18px;line-height:1}.ch.op{transform:rotate(90deg)}.kids{margin:2px 0 4px 24px;padding-left:8px;border-left:1px solid var(--line)}.it.sub{font-size:13.5px;padding:6px 8px}.it.sub .ic{width:24px;height:24px;font-size:10px;border-radius:7px}.it.pr{font-weight:600}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:8px}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.4)}aside{scrollbar-gutter:stable;overflow-x:hidden}</style></head><body><div class="app"><aside id="side"></aside><div class="sc" onclick="tg()"></div>
+.bar i{transition:none}.ch{margin-left:auto;font-style:normal;color:var(--mut);transition:transform .2s;font-size:18px;line-height:1}.ch.op{transform:rotate(90deg)}.kids{margin:2px 0 4px 24px;padding-left:8px;border-left:1px solid var(--line)}.it.sub{font-size:13.5px;padding:6px 8px}.it.sub .ic{width:24px;height:24px;font-size:10px;border-radius:7px}.it.pr{font-weight:600}:root{color-scheme:dark}*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:8px}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.4)}aside{scrollbar-gutter:stable;overflow-x:hidden}.wb{position:relative;width:380px;max-width:100%;margin:10px auto 0}.wb canvas{width:100%;display:block;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.1),0 20px 60px rgba(0,0,0,.6);will-change:transform}.ptr{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:36px solid #fff;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7));z-index:2}.hub{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#000;border:3px solid #fff;display:grid;place-items:center;font-weight:800;font-size:12px;z-index:2}
+.dt{display:inline-block;padding:3px 11px;border-radius:99px;font-size:11.5px;font-weight:700;border:1px solid;font-family:var(--f);text-decoration:none}.dt.h{color:#ff8a80;background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.45)}.dt.e{color:#74c0fc;background:rgba(77,171,247,.14);border-color:rgba(77,171,247,.45)}li.t.d span.dt{opacity:.55}.tg2{cursor:pointer}.tg2:hover{filter:brightness(1.25)}
+select{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;color-scheme:dark}select option{background:#1c1c1e}
+.mrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.mrow:last-of-type{border:0}.mrow input[type=text]{flex:1;min-width:0}.btn.lg{padding:14px 24px;font-size:14.5px;border-radius:14px}.btn:disabled{opacity:.5;cursor:not-allowed}
+</style></head><body><div class="app"><aside id="side"></aside><div class="sc" onclick="tg()"></div>
 <main id="mn"><div class="mb"><button class="burger" onclick="tg()" aria-label="Menu"><i></i><i></i><i></i></button><span id="mt">Painel geral</span></div><div class="in" id="in"></div></main></div>
 <script>
 const S=[
@@ -106,9 +110,9 @@ const isO=n=>PO[n]===undefined?PARS.find(p=>p[0]==n)[1].includes(cur):PO[n];
 function tp(n){PO[n]=!isO(n);side()}
 function item(s,c){return `<button class="it ${c?"sub ":""}${cur==s.id?"on":""}" onclick="go('${s.id}')"><span class="ic">${s.i}</span>${s.n}<small title="Progresso: metade revisão, metade questões">${Math.round(prog(s)*100)}%</small></button>`}
 function par(p){const ss=p[1].map(sb);if(ss.length==1)return item(ss[0]);const o=isO(p[0]);return `<button class="it pr" data-n="${p[0]}" onclick="tp(this.dataset.n)"><span class="ic">${p[2]}</span>${p[0]}<i class="ch ${o?"op":""}">›</i></button>`+(o?`<div class="kids">${ss.map(s=>item(s,1)).join("")}</div>`:"")}
-function side(){document.getElementById("side").innerHTML=`<div class="brand">Caderno</div><p>Caixa · Técnico Bancário TI</p><button class="it ${cur=="painel"?"on":""}" onclick="go('painel')"><span class="ic">◎</span>Painel geral</button>`+[["b","Conhecimentos Básicos","25 questões"],["e","Conhecimentos Específicos","35 questões"]].map(([k,n,q])=>`<button class="gh" onclick="OP.${k}=!OP.${k};side()"><span>${n}</span><small>${q}</small><i class="${OP[k]?"op":""}">›</i></button>`+(OP[k]?(k=="b"?S.filter(s=>s.g=="Básicos").map(s=>item(s)).join(""):PARS.map(par).join("")):"")).join("")}
+function side(){document.getElementById("side").innerHTML=`<div class="brand">Caderno</div><p>Caixa · Técnico Bancário TI</p><button class="it ${cur=="painel"?"on":""}" onclick="go('painel')"><span class="ic">◎</span>Painel geral</button><button class="it ${cur=='roleta'?'on':''}" onclick="go('roleta')"><span class="ic">RD</span>Roleta do dia</button>`+[["b","Conhecimentos Básicos","25 questões"],["e","Conhecimentos Específicos","35 questões"]].map(([k,n,q])=>`<button class="gh" onclick="OP.${k}=!OP.${k};side()"><span>${n}</span><small>${q}</small><i class="${OP[k]?"op":""}">›</i></button>`+(OP[k]?(k=="b"?S.filter(s=>s.g=="Básicos").map(s=>item(s)).join(""):PARS.map(par).join("")):"")).join("")}
 function go(i){cur=i;document.body.classList.remove("o");side();draw();document.getElementById("mn").scrollTo(0,0)}
-function draw(){const s=S.find(x=>x.id==cur);document.getElementById("mt").textContent=s?s.n:"Painel geral";document.getElementById("in").innerHTML=s?mat(s):painel()}
+function draw(){const s=S.find(x=>x.id==cur);document.getElementById('mt').textContent=s?s.n:cur=='roleta'?'Roleta do dia':'Painel geral';document.getElementById('in').innerHTML=cur=='roleta'?roleta():s?mat(s):painel();if(cur=='roleta')rlDraw()}
 function painel(){let F=0,C=0,R=0,T=0;S.forEach(s=>{const t=tot(s.id);F+=t.f;C+=t.c;const tp=tops(s);T+=tp.length;R+=tp.filter(x=>E(s.id).done[x]).length});
  const dias=[...Array(7)].map((_,i)=>{const d=ymd(new Date(Date.now()-(6-i)*864e5));let n=0;S.forEach(s=>E(s.id).log.forEach(x=>{if(x.d==d)n+=x.f}));return{n,d:d.slice(8)+"/"+d.slice(5,7)}});
  const mx=Math.max(1,...dias.map(x=>x.n)),r=rk(),dd=Math.max(0,Math.ceil((new Date("2027-02-01")-new Date())/864e5));
@@ -145,6 +149,72 @@ function tb(){return `<div class="tb"><b>Texto</b>${TXT.map(c=>`<button class="s
 function edIn(i,k,el){if(!el.textContent.trim()&&!el.querySelector("img"))el.innerHTML="";pg(i,k,"h",el.innerHTML)}
 function fmt(c,v){const el=document.querySelector(".ed");if(!el)return;try{document.execCommand("styleWithCSS",false,true);document.execCommand(c,false,v||null)}catch(e){}el.dispatchEvent(new Event("input"))}
 function pst(e){e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text/plain");try{document.execCommand("insertText",false,t)}catch(x){}}
+/* ===== Roleta de Estudos (sorteio ponderado) ===== */
+const WH=3,WF=1,RDDEF=()=>{const dif={port:'f',ing:'f',mat:'d',est:'d',eti:'f',ges:'f',dig:'f'},o=[];['port','ing','mat','est','eti'].forEach(i=>o.push({id:i,n:sb(i).n,d:dif[i],mem:[i]}));
+ PARS.forEach((p,k)=>{if(p[1].length>1)o.push({id:'g'+k,n:p[0],d:'d',mem:p[1]});else{const i=p[1][0];o.push({id:i,n:sb(i).n,d:dif[i]||'f',mem:[i]})}});return o};
+const HC=['#ff6b6b','#ff8e53','#f06595','#ffa94d','#e8590c','#fa5252'],FC=['#4dabf7','#38d9a9','#748ffc','#63e6be','#66d9e8','#9775fa'];
+let RT=0,SP=false,REV=5,ARM=0;
+const el=i=>document.getElementById(i),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function rdS(){if(!D._rd||D._rd.v!=4||!Array.isArray(D._rd.mats))D._rd={v:4,mats:RDDEF(),dia:null};return D._rd}
+function rdDia(){const R=rdS();return R.dia&&R.dia.d==hoje()?R.dia:null}
+const rdW=m=>m.d=='d'?WH:WF;
+function rdCheck(M){const h=M.filter(m=>m.d=='d').length,f=M.filter(m=>m.d=='f').length;
+ if(M.length<5)return 'Cadastre pelo menos 5 matérias para sortear.';
+ if(h+Math.min(f,2)<5)return `Com o limite de 2 fáceis por dia, você precisa de pelo menos ${5-Math.min(f,2)} matérias difíceis (hoje: ${h}).`;return ''}
+function rdPick(M){const pool=[...M],out=[];let fac=0;
+ while(out.length<5){const c=pool.filter(m=>!(m.d=='f'&&fac>=2));if(!c.length)break;
+  const T=c.reduce((a,m)=>a+rdW(m),0);let r=Math.random()*T,k=0;while(k<c.length-1&&r>=rdW(c[k])){r-=rdW(c[k]);k++}
+  const m=c[k];out.push(m);if(m.d=='f')fac++;pool.splice(pool.indexOf(m),1)}
+ return out}
+function rdList(){const D0=rdDia();if(!D0)return `<p class='mut'>Clique em “Sortear Cronograma do Dia” para montar seus 5 blocos de estudo.</p>`;
+ const P=D0.picks,v=SP?REV:P.length,dn=P.filter(p=>p.done).length;
+ return `<div class='row' style='margin-bottom:6px'><span class='mut'>${dn}/${P.length} concluídas</span></div><div class='bar' style='margin-bottom:6px'><i style='width:${dn/P.length*100}%'></i></div>
+ <ul>${P.slice(0,v).map((p,i)=>`<li class='t ${p.done?'d':''}'><input type='checkbox' ${p.done?'checked':''} ${SP?'disabled':''} onchange='rdChk(${i},this.checked)' aria-label='Concluir ${esc(p.n)}'><span style='flex:1'><b style='margin-right:6px'>${i+1}.</b>${esc(p.n)}</span><span class='dt ${p.d=='d'?'h':'e'}'>${p.d=='d'?'Difícil':'Fácil'}</span><span style='display:flex;gap:4px'>${(p.mem||[p.id]).filter(sb).map(i=>`<button class='btn s' style='padding:6px 9px;font-size:11.5px' title='Abrir ${esc(sb(i).n)}' onclick="go('${i}')">${sb(i).i}</button>`).join('')}</span></li>`).join('')}</ul>
+ ${dn==P.length&&!SP?`<p style='margin:12px 0 0;font-weight:700'>🎉 Cronograma do dia concluído!</p>`:''}`}
+function rdChk(i,v){const d=rdDia();if(!d)return;d.picks[i].done=v;sv();el('rdl').innerHTML=rdList()}
+function roleta(){const R=rdS(),M=R.mats,T=M.reduce((a,m)=>a+rdW(m),0),dia=rdDia(),prog=dia&&dia.picks.some(p=>p.done);
+ return `<div class='hd'><div><h1>Roleta do dia</h1><p class='sub' style='margin:0'>Sorteio ponderado: difíceis têm ${WH}× mais chance e no máximo 2 fáceis por dia</p></div></div>
+<div class='g g2' style='margin-top:20px'>
+<div class='c' style='text-align:center'>
+ <div class='wb'><div class='ptr'></div><canvas id='cv' width='760' height='760'></canvas><div class='hub'>${SP?'…':'RD'}</div></div>
+ <div id='rdnow' class='mut' style='min-height:22px;margin-top:12px;font-weight:600'></div>
+ <div class='row' style='justify-content:center;margin-top:6px'><button class='btn lg' id='sp' onclick='rdSpin()' ${SP?'disabled':''}>${SP?'Sorteando…':ARM?'Clique de novo para confirmar':'Sortear Cronograma do Dia'}</button></div>
+ <div id='rdmsg' style='color:#ff8a80;font-size:13px;margin-top:8px;min-height:18px'>${ARM?'Isso apaga o progresso de hoje.':''}</div>
+ <div class='row' style='justify-content:center;gap:14px;margin-top:6px'><span class='dt h'>Difícil · peso ${WH}</span><span class='dt e'>Fácil · peso ${WF}</span></div>
+ <p class='mut' style='margin:12px 0 0'>Quanto maior a fatia, maior a chance. Fatias escurecidas já foram sorteadas hoje.</p></div>
+<div class='c'><h3>Lista de Estudos de Hoje</h3><div id='rdl'>${rdList()}</div></div></div>
+<div class='c' style='margin-top:14px'><h3>Matérias do edital <span class='mut' style='font-weight:500'>· ${M.length} cadastradas</span></h3>
+ <div class='row' style='margin-bottom:10px'><input type='text' id='rdn' placeholder='Nova matéria…' maxlength='60' onkeydown="if(event.key=='Enter')rdAdd()"><select id='rdd'><option value='d'>Difícil</option><option value='f'>Fácil</option></select><button class='btn' onclick='rdAdd()'>Adicionar</button></div>
+ ${M.map(m=>`<div class='mrow'><input type='text' value="${esc(m.n)}" maxlength='60' onchange="rdRen('${m.id}',this.value)" aria-label='Nome da matéria'><button class='dt ${m.d=='d'?'h':'e'} tg2' onclick="rdTog('${m.id}')" title='Alternar dificuldade'>${m.d=='d'?'Difícil':'Fácil'}</button><span class='mut' style='width:46px;text-align:right' title='Chance no primeiro giro'>${Math.round(rdW(m)/T*100)}%</span><button class='x' style='margin-left:0' onclick="rdRem('${m.id}')" aria-label='Remover'>✕</button></div>`).join('')||`<p class='mut'>Nenhuma matéria cadastrada.</p>`}
+ <p class='mut' style='margin:10px 0 0'>Clique em Difícil/Fácil para alternar. O percentual é a chance aproximada de cada matéria no primeiro giro.</p></div>`}
+function rdAdd(){if(SP)return;const i=el('rdn'),n=i.value.trim();if(!n){i.focus();return}rdS().mats.push({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n,d:el('rdd').value});sv();draw()}
+function rdRen(id,v){if(SP)return;const m=rdS().mats.find(x=>x.id==id);v=v.trim();if(m&&v){m.n=v;sv()}draw()}
+function rdTog(id){if(SP)return;const m=rdS().mats.find(x=>x.id==id);if(m){m.d=m.d=='d'?'f':'d';sv();draw()}}
+function rdRem(id){if(SP)return;const R=rdS();R.mats=R.mats.filter(x=>x.id!=id);sv();draw()}
+function rlDraw(){const c=el('cv');if(!c)return;const R=rdS(),M=R.mats,x=c.getContext('2d'),W=c.width,Rd=W/2-8,T=M.reduce((a,m)=>a+rdW(m),0),dia=rdDia();
+ const gone=new Set(dia?dia.picks.slice(0,SP?REV:5).map(p=>p.id):[]);let hc=0,fc=0,cum=0;x.clearRect(0,0,W,W);x.save();x.translate(W/2,W/2);
+ if(!M.length){x.beginPath();x.arc(0,0,Rd,0,7);x.fillStyle='#2a2a2e';x.fill();x.fillStyle='#aaa';x.font='600 26px Inter,sans-serif';x.textAlign='center';x.fillText('Cadastre matérias',0,0)}
+ M.forEach(m=>{const a=2*Math.PI*rdW(m)/T,a0=-Math.PI/2+2*Math.PI*cum/T;cum+=rdW(m);const col=m.d=='d'?HC[hc++%HC.length]:FC[fc++%FC.length];
+  x.beginPath();x.moveTo(0,0);x.arc(0,0,Rd,a0,a0+a);x.closePath();x.fillStyle=col;x.fill();
+  if(gone.has(m.id)){x.fillStyle='rgba(10,10,12,.62)';x.fill()}
+  x.strokeStyle='#0b0b0d';x.lineWidth=3;x.stroke();
+  x.save();x.rotate(a0+a/2);x.textAlign='right';x.textBaseline='middle';x.fillStyle=gone.has(m.id)?'rgba(255,255,255,.55)':'#101014';
+  const fs=Math.max(15,Math.min(21,a*Rd*.3));x.font='700 '+fs+'px Inter,system-ui,sans-serif';let t=(gone.has(m.id)?'✓ ':'')+m.n;const mw=Rd-100;let ls=[t];
+  if(x.measureText(t).width>mw){const w=t.split(' ');let best=null;for(let i=1;i<w.length;i++){const A=w.slice(0,i).join(' '),B=w.slice(i).join(' '),mx=Math.max(x.measureText(A).width,x.measureText(B).width);if(!best||mx<best.mx)best={A,B,mx}}if(best)ls=[best.A,best.B]}
+  ls=ls.map(l=>{if(x.measureText(l).width>mw){let c=l;while(c.length>3&&x.measureText(c+'…').width>mw)c=c.slice(0,-1);l=c.trim()+'…'}return l});
+  ls.forEach((l,i)=>x.fillText(l,Rd-46,(i-(ls.length-1)/2)*fs*1.15));x.font='800 '+Math.max(13,fs*.75)+'px Inter,sans-serif';x.textAlign='center';x.fillStyle=gone.has(m.id)?'rgba(255,255,255,.5)':'rgba(0,0,0,.55)';x.fillText(m.d=='d'?'D':'F',Rd-20,0);x.restore()});
+ x.restore();c.style.transition='none';c.style.transform='rotate('+RT+'deg)'}
+function rdSpinTo(m){return new Promise(res=>{const c=el('cv');if(!c)return res();const M=rdS().mats,T=M.reduce((a,z)=>a+rdW(z),0);let cum=0;
+ for(const z of M){if(z===m||z.id==m.id)break;cum+=rdW(z)}
+ const w=rdW(m)/T*360,ctr=(cum/T)*360+w/2+(Math.random()-.5)*w*.6,delta=((((-ctr-RT)%360)+360)%360)+360*(4+Math.floor(Math.random()*2)),dur=2800;
+ RT+=delta;void c.offsetWidth;c.style.transition='transform '+dur+'ms cubic-bezier(.14,.72,.12,1)';c.style.transform='rotate('+RT+'deg)';setTimeout(res,dur+80)})}
+async function rdSpin(){if(SP)return;const R=rdS(),err=rdCheck(R.mats);if(err){const m=el('rdmsg');if(m)m.textContent=err;return}
+ const dia=rdDia();if(dia&&dia.picks.some(p=>p.done)&&!ARM){ARM=1;draw();setTimeout(()=>{if(ARM){ARM=0;if(!SP&&cur=='roleta')draw()}},4000);return}
+ ARM=0;const pk=rdPick(R.mats);R.dia={d:hoje(),picks:pk.map(m=>({id:m.id,n:m.n,d:m.d,mem:m.mem||[m.id],done:false}))};sv();
+ RT=((RT%360)+360)%360;SP=true;REV=0;draw();
+ for(let i=0;i<pk.length;i++){if(!el('cv'))break;const nw=el('rdnow');if(nw)nw.textContent='Girando… '+(i+1)+'/5';await rdSpinTo(pk[i]);
+  if(!el('cv'))break;REV=i+1;el('rdl').innerHTML=rdList();el('rdnow').textContent='Sorteada: '+pk[i].n;const cv=el('cv'),rt=cv.style.transform;rlDraw();cv.style.transform=rt;await sleep(650)}
+ SP=false;REV=5;if(cur=='roleta'){draw();const nw=el('rdnow');if(nw)nw.textContent='Cronograma de hoje pronto!'}}
 function tab(i,k){E(i).tab=k;sv();draw()}function sel(i,k){E(i).sel=k;sv();draw()}
 function pg(i,k,f,v){const p=E(i).pages.find(x=>x.i==k);p[f]=v;sv();if(f=="t"){const b=document.querySelector(".pg button.on");if(b)b.textContent=v||"Sem título"}}
 function newP(i){const e=E(i),k=Date.now();e.pages.push({i:k,t:"Folha "+(e.pages.length+1),b:""});e.sel=k;sv();draw()}
