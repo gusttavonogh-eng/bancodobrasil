@@ -285,7 +285,7 @@ function arcs(y,list,H,x0,k){let x=x0,o='';list.forEach(([w,h],i)=>{const b=x+w,
  else o+=`<line x1="${x+8}" y1="${y}" x2="${b-8}" y2="${y}" stroke="#fff" stroke-opacity=".45" stroke-dasharray="2 5" stroke-width="2"/>`;x=b});return o}
 function lane(y,list,H,lab,sub,on,k){const x0=24,x1=676,w=list.reduce((a,l)=>a+l[0],0),se=Math.min(x1,x0+w);
  return `<g opacity="${on}"><line x1="${x0}" y1="${y}" x2="${se}" y2="${y}" stroke="#fff" stroke-width="2"/>${se<x1?`<line x1="${se}" y1="${y}" x2="${x1}" y2="${y}" stroke="#fff" stroke-width="2" stroke-dasharray="3 6"/>`:''}${arcs(y,list,H,x0,k)}<circle cx="${x0}" cy="${y}" r="6" fill="#fff"/><circle cx="${x1}" cy="${y}" r="6" fill="#fff"/><text x="${x0}" y="${y+30}" fill="#fff" font-family="Georgia,serif" font-size="19">${lab}</text><text x="${x0}" y="${y+48}" fill="#999" font-family="Inter,sans-serif" font-size="12">${sub}</text></g>`}
-function constancia(){const M=D._md||30,m={},now=new Date();S.forEach(s=>E(s.id).log.forEach(x=>m[x.d]=(m[x.d]||0)+x.f));
+function constancia(){const M=D._md||30,m={},now=new Date();cs().forEach(s=>E(s.id).log.forEach(x=>m[x.d]=(m[x.d]||0)+x.f));
  const v=[];for(let d=new Date(T0);d<=now;d.setDate(d.getDate()+1))v.push(m[ymd(d)]||0);
  let run=0,best=0,cur=0;v.forEach(x=>{run=x>0?run+1:0;best=Math.max(best,run)});let i=v.length-1;if(i>=0&&!v[i])i--;while(i>=0&&v[i]>0){cur++;i--}
  const l14=[...Array(14)].map((_,i)=>m[ymd(new Date(now.getTime()-(13-i)*864e5))]||0),fa=v.findIndex(x=>x>0),wl=fa<0?0:Math.min(14,v.length-fa),Wn=l14.slice(14-wl),
@@ -293,7 +293,7 @@ function constancia(){const M=D._md||30,m={},now=new Date();S.forEach(s=>E(s.id)
  txt=['Os dias estão falhando ou caindo. Marca um mínimo todo dia, até 10 questões, e isso já vira disciplina.','Você aparece quase todo dia. Pra virar obsessão, bate a meta de '+M+' questões em quase todos os dias.','Meta batida quase todo dia. É assim que chega no 01.','Registra umas questões nas matérias e eu começo a desenhar seus dias aqui.'][lv<0?3:lv],
  op=k=>lv<0?.85:lv==k?1:.5,tag=k=>lv==k?' <tspan fill="#ffd60a" font-size="13" font-family="Inter,sans-serif">← você está aqui</tspan>':'',
  N=['motivação','disciplina','obsessão'],st=(b,t)=>`<div class="c st"><b>${b}</b><span>${t}</span></div>`;
- return `<div class="hd"><div><h1>Constância</h1><p class="sub" style="margin:0">Seus dias desenhados: Caixa e Banco do Brasil juntos</p></div></div>
+ return `<div class="hd"><div><h1>Constância</h1><p class="sub" style="margin:0">Seus dias desenhados: só ${CK=='bb'?'Banco do Brasil':'Caixa'}</p></div></div>
  <div class="g g4" style="margin:20px 0 14px">${st(cur,'dias seguidos')}${st(best,'melhor sequência')}${st(v.filter(x=>x>0).length+'/'+v.length,'dias com estudo')}${st(Math.round(l14.reduce((a,b)=>a+b,0)/14),'questões/dia (14 dias)')}</div>
  <div class="c chc"><div class="row" style="justify-content:space-between;align-items:center"><div><h3 style="margin:0">${lv<0?'Sem dados ainda':'Nível atual: '+N[lv]}</h3><div class="mut" style="max-width:520px">${txt}</div></div><label class="mut">Meta diária <input type="number" min="1" value="${M}" onchange="D._md=+this.value||30;sv();draw()" style="width:64px"> questões</label></div>
  <svg viewBox="0 0 700 660" style="width:100%;height:auto;display:block;margin-top:10px" role="img" aria-label="Seus últimos 14 dias comparados com motivação, disciplina e obsessão">
@@ -304,7 +304,7 @@ function constancia(){const M=D._md||30,m={},now=new Date();S.forEach(s=>E(s.id)
  <p class="mut" style="margin:6px 0 0;font-size:12px">Obsessão: meta batida em 85%+ dos dias. Disciplina: pelo menos metade da meta em 70%+ dos dias. Motivação: o resto. Conta só desde que você começou a registrar.</p></div>${alCard()}`}
 
 const AL=120,mo=k=>{const d=new Date();d.setMonth(d.getMonth()+k);return d};
-function alA0(){const m={},n=Date.now();S.forEach(s=>E(s.id).log.forEach(x=>m[x.d]=(m[x.d]||0)+x.f));let t=0;for(let i=0;i<14;i++)t+=m[ymd(new Date(n-i*864e5))]||0;return Math.min(AL-1,Math.round(t/14*10)/10)}
+function alA0(){const m={},n=Date.now();cs().forEach(s=>E(s.id).log.forEach(x=>m[x.d]=(m[x.d]||0)+x.f));let t=0;for(let i=0;i<14;i++)t+=m[ymd(new Date(n-i*864e5))]||0;return Math.min(AL-1,Math.round(t/14*10)/10)}
 const alY=(a,u)=>a+(AL-a)*u*u,alU=k=>(mo(k)-Date.now())/(mo(10)-Date.now());
 function alCard(){const a=alA0();return `<div class="c chc" style="margin-top:14px"><h3 style="margin:0">Rumo aos ${AL} por dia</h3><div class="mut">10 meses a partir de hoje. Todas as retas cruzam no alvo; a última parte do seu ritmo de hoje (${a}/dia). A bolinha sobe pela parábola: devagar no começo, acelerando no fim.</div><canvas id="alv" role="img" aria-label="Retas convergindo para a meta de ${AL} questões por dia"></canvas><p class="mut" style="margin:6px 0 0;font-size:12px">Meta de cada mês (questões/dia): ${[1,2,3,4,5,6,7,8,9,10].map(k=>mo(k).toLocaleString('pt-BR',{month:'short'}).replace('.','')+' '+Math.round(alY(a,alU(k)))).join(' · ')}</p></div>`}
 function alRender(cv,a,t){const dp=devicePixelRatio||1,W=cv.clientWidth,H=360;if(!W)return;if(cv.width!=Math.round(W*dp)||cv.height!=H*dp){cv.width=Math.round(W*dp);cv.height=H*dp}
